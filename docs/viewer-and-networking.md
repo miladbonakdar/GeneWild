@@ -8,8 +8,10 @@ The browser viewer should:
 
 - show the current camera area
 - request visible terrain chunks over HTTP
+- show a small terrain-only minimap for orientation and navigation
+- show stable tile addresses such as `GW-001000-001000`
 - subscribe to visible creature updates over realtime channels
-- draw terrain and simple creature sprites
+- draw textured terrain tiles and pixel-stepped creature sprites
 - interpolate creature movement between server messages
 - unsubscribe from chunks that leave the viewport
 
@@ -29,6 +31,8 @@ Terrain does not need high-frequency streaming. Most terrain can be loaded as ch
 
 Realtime updates should be organized by chunk channel.
 
+The tiny prototype uses a simpler temporary model: `/api/tiles` loads only the visible tile window with a small prefetch margin, `/api/minimap` loads a compact terrain-only overview, and `/ws` sends creature snapshots around 10 times per second. This is acceptable for the current `2000 x 2000` tile world and 500 creatures, and should be replaced by persistent chunk subscriptions once the world grows.
+
 Example channel shape:
 
 ```text
@@ -44,6 +48,14 @@ When the camera moves, the client updates subscriptions:
 - unsubscribe from distant chunks
 
 The server should send latest state, not every intermediate state. Slow clients should receive degraded or dropped updates rather than unbounded queues.
+
+## Navigation
+
+The current viewer supports mouse and touch navigation:
+
+- minimap click or drag centers the camera on the selected world area
+
+The canonical address format is `GW-000000-000000`. The first number is the tile column and the second number is the tile row. The viewer displays the current camera center address for orientation.
 
 ## Message Shape
 

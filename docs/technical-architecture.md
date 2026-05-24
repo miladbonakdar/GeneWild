@@ -22,7 +22,22 @@ Browser viewer
   renders and interpolates locally
 ```
 
-For the first prototype, the Go simulation server can also serve HTTP and WebSocket traffic directly. A separate fanout layer becomes important when public traffic grows.
+For the first prototype, the Go simulation server serves HTTP and WebSocket traffic directly. A separate fanout layer becomes important when public traffic grows.
+
+## Current Tiny Prototype
+
+The current runnable slice is intentionally smaller than the final architecture:
+
+- Go backend on `127.0.0.1:8080`
+- Vite/PixiJS viewer on `127.0.0.1:5173`
+- `2000 x 2000` tile world
+- 500 wander-only creatures
+- visible grass, water, mud, sand, and stone tile terrain loaded from `/api/tiles`
+- compact terrain overview loaded from `/api/minimap`
+- saved world JSON generation/loading through `cmd/worldgen`, `data/worlds`, and `/api/worlds`
+- tile address resolution through `/api/address` and the `internal/address` package
+- creature snapshots over `/api/state` and `/ws`
+- no database, chunk loading, food, reproduction, or DNA yet
 
 ## World Model
 
@@ -74,6 +89,8 @@ The browser client is a viewer, not the source of truth. It should:
 
 - pan and zoom over the world
 - request only visible terrain chunks
+- show overview navigation without loading all detailed tiles
+- show stable tile addresses for the current camera position
 - subscribe only to visible or nearby chunk updates
 - render simple sprites/tiles with a 2D WebGL/WebGPU library
 - interpolate creature movement between server updates

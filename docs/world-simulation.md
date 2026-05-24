@@ -8,9 +8,16 @@ Initial terrain types:
 
 - water
 - grass
+- mud
+- sand
+- stone barriers
 - fruit-bearing grass or fruit objects
 
-Terrain should be generated from a world seed so the full map does not need to be stored. The simulation stores only differences from generated state, such as depleted fruit, regrowth timers, or future terrain mutations.
+Terrain should be generated from a world seed. The current local workflow can persist the full tile map as JSON for inspection and manual world selection; the longer-term shape should store only differences from generated state, such as depleted fruit, regrowth timers, or future terrain mutations.
+
+The current prototype uses a `2000 x 2000` square tile map by default, and saved world generation can choose a different size. Each tile has a terrain kind and maps to a small set of 16x16 terrain variants in the browser. Creatures also occupy tile-sized space; the first prototype keeps them at one tile each.
+
+Tile addresses identify world positions by column and row. The canonical address form is `GW-000000-000000`, for example `GW-001000-001000` for column `1000`, row `1000`.
 
 ## Chunks
 

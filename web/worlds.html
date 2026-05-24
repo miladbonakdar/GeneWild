@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>GeneWild Worlds</title>
+  </head>
+  <body>
+    <div id="worlds-app" class="worlds-shell">
+      <header class="worlds-header">
+        <div>
+          <a class="viewer-link" href="/">Viewer</a>
+          <h1>Worlds</h1>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite">loading</div>
+      </header>
+
+      <main class="worlds-layout">
+        <section class="generate-panel" aria-labelledby="generate-title">
+          <h2 id="generate-title">Generate</h2>
+          <form id="generate-form" class="generate-form">
+            <label>
+              <span>Name</span>
+              <input id="world-name" name="name" type="text" autocomplete="off" placeholder="New world" />
+            </label>
+            <div class="field-grid">
+              <label>
+                <span>Columns</span>
+                <input id="world-columns" name="columns" type="number" min="1" max="25000000" value="2000" />
+              </label>
+              <label>
+                <span>Rows</span>
+                <input id="world-rows" name="rows" type="number" min="1" max="25000000" value="2000" />
+              </label>
+            </div>
+            <div class="field-grid">
+              <label>
+                <span>Tile size</span>
+                <input id="world-tile-size" name="tileSize" type="number" min="1" value="16" />
+              </label>
+              <label>
+                <span>Seed</span>
+                <input id="world-seed" name="seed" type="number" placeholder="Random" />
+              </label>
+            </div>
+            <button id="generate-button" class="primary-button" type="submit">Generate</button>
+          </form>
+        </section>
+
+        <section class="list-panel" aria-labelledby="world-list-title">
+          <div class="list-heading">
+            <h2 id="world-list-title">Saved</h2>
+            <span id="world-count" class="world-count">0 worlds</span>
+          </div>
+          <div id="world-list" class="world-list"></div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/worlds.ts"></script>
+  </body>
+</html>

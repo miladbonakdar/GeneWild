@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>GeneWild</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="hud" aria-live="polite">
+        <strong>GeneWild</strong>
+        <span id="tick">tick 0</span>
+        <span id="world">0 x 0 tiles</span>
+        <span id="creatures">0 creatures</span>
+        <span id="connection" data-state="connecting">connecting</span>
+        <a class="hud-link" href="/worlds.html" aria-label="Worlds" title="Worlds">Worlds</a>
+      </div>
+      <div class="nav-panel">
+        <div id="current-address" class="current-address" aria-live="polite">GW-000000-000000</div>
+        <canvas id="minimap" class="minimap" width="220" height="220" aria-label="World minimap"></canvas>
+      </div>
+      <div class="zoom-controls" aria-label="Zoom controls">
+        <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+        <span id="zoom-level" aria-live="polite">100%</span>
+        <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

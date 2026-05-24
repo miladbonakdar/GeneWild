@@ -11,20 +11,22 @@ This roadmap keeps GeneWild small at the start and grows toward a public, always
 
 ## Phase 1: Huge World Prototype
 
-- Create a Go simulation process.
-- Generate a large deterministic chunked world.
-- Add water and grass terrain.
-- Expose HTTP endpoints for chunk snapshots.
-- Build a browser viewer that can pan around the world.
-- Render only visible chunks.
+- Create a Go simulation process. Done for the tiny prototype.
+- Generate a deterministic world. Started with a `2000 x 2000` in-memory tile world.
+- Add terrain types. Started with backend-owned grass, water, mud, sand, and stone tile kinds.
+- Expose HTTP endpoints for world snapshots. Done with `/api/tiles`, `/api/minimap`, `/api/address`, and `/api/state`.
+- Build a browser viewer. Done with Vite and PixiJS.
+- Render only visible tile windows. Done for the prototype; chunk caching/subscriptions are still future work.
+- Add minimap navigation and current address display. Done for the prototype.
 
 ## Phase 2: First Creature
 
-- Add one creature with position, energy, age, and simple genome.
-- Simulate movement across chunks.
-- Add simple food/fruit and eating.
-- Stream creature position to the viewer.
-- Interpolate movement in the browser.
+- Add creature position and simple movement. Done with 500 wander-only creatures.
+- Add energy, age, and simple genome. Not started.
+- Simulate movement across chunks. Not started.
+- Add simple food/fruit and eating. Not started.
+- Stream creature position to the viewer. Done with WebSocket snapshots.
+- Interpolate movement in the browser. Done.
 
 ## Phase 3: Many Creatures
 
